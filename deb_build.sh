@@ -8,6 +8,13 @@ VENV_PATH="/var/lib/nmexec/venv"
 STAGING_DIR="debian-files/var/lib/nmexec"
 MODELS_DIR="yoloModels"
 
+# Fail the build when the models are Git LFS pointers (a checkout without `lfs: true`
+# packs 130-byte text files instead of the weights; the model selector then shows the pointer text).
+if grep -rlq "^version https://git-lfs.github.com/spec" "$MODELS_DIR"; then
+    echo "ERROR: $MODELS_DIR contains Git LFS pointers; check out with lfs: true or run 'git lfs pull'" >&2
+    exit 1
+fi
+
 rm -rf debian-files
 rm -rf "$VENV_PATH"
 rm -rf dist
