@@ -85,6 +85,9 @@ jobs:
       HOME: /github/home
 
     steps:
+      - name: Install git-lfs
+        run: yum --disableplugin=subscription-manager install -y git-lfs
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
