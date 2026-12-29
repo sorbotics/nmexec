@@ -1,3 +1,9 @@
+nmexec (1.0.23) stable; urgency=medium
+
+  * Pack the real yolo models: check them out with Git LFS in the deb and rpm jobs, and fail the build when a model is still an LFS pointer
+
+ -- Luis Enrique Dalmau Coopat <ldalmau@sorba.ai>  Tue, 29 Dec 2026 17:00:00 -0400
+
 nmexec (1.0.22) stable; urgency=medium
 
   * Require yolo9 >= 1.0.18: segmentation and panoptic prediction no longer crash when a detection passes the confidence threshold, and the Arial.ttf download is attempted only once per process when offline
