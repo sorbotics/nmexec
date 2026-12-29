@@ -11,6 +11,13 @@ PACKAGE=$(awk -F'"' '/^name = / { print $2; exit }' pyproject.toml)
 RPM_BUILD_DIR="${RPM_BUILD_DIR:-/var/tmp/$PACKAGE-rpmbuild}"
 VENV_PATH="/var/lib/nmexec/venv"
 MODELS_DIR="yoloModels"
+
+# Fail the build when the models are Git LFS pointers (a checkout without `lfs: true`
+# packs 130-byte text files instead of the weights; the model selector then shows the pointer text).
+if grep -rlq "^version https://git-lfs.github.com/spec" "$MODELS_DIR"; then
+    echo "ERROR: $MODELS_DIR contains Git LFS pointers; check out with lfs: true or run 'git lfs pull'" >&2
+    exit 1
+fi
 TAR_CMD="${TAR_CMD:-bsdtar}"
 
 export UV_NO_CACHE=1
